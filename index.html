@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bundy: OJT time card</title>
+  <meta name="description" content="Time in, time out and track your OJT hours. Saved on your own device.">
+  <meta name="theme-color" content="#e4e3dd">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bundy">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/paper.css">
+</head>
+<body>
+  <div class="shell">
+    <nav class="nav" aria-label="Main">
+      <p class="brand">Bundy<span>OJT time card</span></p>
+      <ul></ul>
+    </nav>
+    <main id="view" tabindex="-1">
+      <noscript>Bundy needs JavaScript to run.</noscript>
+    </main>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="print-root"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views/editor.js"></script>
+  <script src="js/views/today.js"></script>
+  <script src="js/views/card.js"></script>
+  <script src="js/views/journal.js"></script>
+  <script src="js/views/reports.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/onboarding.js"></script>
+  <script src="js/backup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

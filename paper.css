@@ -1,0 +1,50 @@
+/* The printed documents: the same markup is used for the preview and for the printer. */
+.paper { width: 760px; margin: 0 auto; padding: 34px 32px; background: #fff; color: #000; font: 400 11px/1.35 'Archivo', Arial, sans-serif; box-shadow: 0 2px 14px rgb(0 0 0 / .18); }
+.paper-head { text-align: center; margin-bottom: 12px; }
+.paper-head h2 { font-size: 21px; font-weight: 800; font-stretch: 80%; }
+.paper-head p { font-size: 11px; }
+.paper .who { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; margin-bottom: 10px; }
+.paper .who div { display: flex; gap: 6px; border-bottom: 1px solid #999; padding: 2px 0; }
+.paper .who dt { width: 76px; flex: none; color: #333; }
+.paper .who dd { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.paper table { width: 100%; border-collapse: collapse; }
+.paper th, .paper td { border: 1px solid #333; padding: 2px 4px; text-align: center; vertical-align: middle; }
+.paper thead th { background: #eee; font-weight: 700; }
+.paper thead { display: table-header-group; }
+.paper tfoot { display: table-row-group; }
+.paper tr { break-inside: avoid; }
+.paper tfoot th { text-align: right; }
+.paper tfoot td { font-weight: 800; }
+.paper.dtr tbody th, .paper.dtr tbody td { height: 19px; padding: 1px 3px; font-variant-numeric: tabular-nums; }
+.paper.dtr table { table-layout: fixed; }
+.paper.dtr col.c-day { width: 34px; }
+.paper.dtr col.c-time { width: 54px; }
+.paper.dtr col.c-hours { width: 48px; }
+.paper.dtr td.remark { text-align: left; font-size: 9px; line-height: 1.15; overflow-wrap: anywhere; }
+.paper.accomp tbody th { width: 66px; vertical-align: top; text-align: left; }
+.paper.accomp tbody th small { display: block; font-weight: 400; }
+.paper.accomp tbody td { vertical-align: top; }
+.paper.accomp tbody td:nth-child(2) { width: 48px; }
+.paper.accomp td.tasks { text-align: left; padding: 4px 7px; }
+.paper.accomp td.tasks p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.paper-photos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.paper-photos img { width: 118px; height: 88px; object-fit: cover; border: 1px solid #999; }
+.paper.summary th, .paper.summary td { padding: 5px 6px; }
+.paper .carry { margin-top: 9px; font-weight: 700; }
+.paper .certify { margin-top: 9px; }
+.paper .nothing { padding: 26px; text-align: center; border: 1px solid #333; }
+.paper .signs { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 18px; break-inside: avoid; }
+.paper .signs div { display: flex; flex-direction: column; text-align: center; }
+.paper .signs p { text-align: left; margin-bottom: 26px; }
+.paper .signs b { border-bottom: 1px solid #000; padding-bottom: 1px; font-size: 12px; }
+
+#print-root { display: none; }
+
+@page { size: A4; margin: 11mm; }
+@media print {
+  body:has(#print-root > .paper) { background: #fff; min-height: 0; overflow: visible; }
+  body:has(#print-root > .paper) > :not(#print-root) { display: none !important; }
+  #print-root { display: block; }
+  #print-root .paper { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .paper thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
