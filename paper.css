@@ -1,7 +1,7 @@
 /* The printed documents: the same markup is used for the preview and for the printer. */
-.paper { width: 760px; margin: 0 auto; padding: 34px 32px; background: #fff; color: #000; font: 400 11px/1.35 'Archivo', Arial, sans-serif; box-shadow: 0 2px 14px rgb(0 0 0 / .18); }
+.paper { width: 760px; margin: 0 auto; padding: 34px 32px; background: #fff; color: #000; font: 400 11px/1.35 'Geist', Arial, sans-serif; box-shadow: 0 2px 14px rgb(0 0 0 / .18); }
 .paper-head { text-align: center; margin-bottom: 12px; }
-.paper-head h2 { font-size: 21px; font-weight: 800; font-stretch: 80%; }
+.paper-head h2 { font-size: 21px; font-weight: 800; }
 .paper-head p { font-size: 11px; }
 .paper .who { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; margin-bottom: 10px; }
 .paper .who div { display: flex; gap: 6px; border-bottom: 1px solid #999; padding: 2px 0; }

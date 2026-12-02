@@ -97,7 +97,7 @@
       : [fact('Requirement complete', r.reached ? C.fmtDate(r.reached) : 'Done', 'Congratulations. Print your time record from Reports.')];
     return h('section', { class: 'progress', 'aria-label': 'Progress' },
       h('h2', null, 'Hours rendered'),
-      h('p', { class: 'hero' }, h('b', null, C.fmtClock(r.total)), h('span', null, `of ${s.goal.hours} hours`)),
+      h('p', { class: 'hero' }, h('b', { 'data-min': r.total }, C.fmtClock(r.total)), h('span', null, `of ${s.goal.hours} hours`)),
       h('div', { class: 'ruler', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': pct, 'aria-label': 'Share of required hours' }, h('i', { style: { width: `${r.percent}%` } })),
       h('div', { class: 'ruler-labels' }, h('span', null, '0'), h('strong', null, `${pct}% done`), h('span', null, String(s.goal.hours))),
       s.goal.priorMin ? h('p', { class: 'muted' }, `Includes ${C.fmtDur(s.goal.priorMin)} carried over from before.`) : null,
@@ -109,7 +109,7 @@
     const std = C.standardMinutes(s.sched) || 480, max = Math.max(std, ...days.map((d) => d.c.counted)), total = days.reduce((a, d) => a + d.c.counted, 0);
     return h('section', { class: 'week' },
       h('header', null, h('h2', null, 'This week'), h('strong', null, C.fmtDur(total))),
-      h('div', { class: 'bars', style: { '--std': `${(std / max) * 100}%` } }, days.map((d) => h('button', { type: 'button', class: `bar${d.k === now.key ? ' now' : ''}${d.c.workday ? '' : ' off'}`, 'aria-label': `${C.fmtDate(d.k, { weekday: 'long' })}: ${C.fmtDur(d.c.counted)}`, onclick: () => B.editor.open(d.k) },
+      h('div', { class: 'bars', style: { '--std': `${(std / max) * 100}%` } }, days.map((d, n) => h('button', { type: 'button', style: { '--n': n }, class: `bar${d.k === now.key ? ' now' : ''}${d.c.workday ? '' : ' off'}`, 'aria-label': `${C.fmtDate(d.k, { weekday: 'long' })}: ${C.fmtDur(d.c.counted)}`, onclick: () => B.editor.open(d.k) },
         h('span', { class: 'value' }, d.c.counted ? C.fmtClock(d.c.counted) : ''), h('span', { class: 'track' }, h('i', { style: { height: `${(d.c.counted / max) * 100}%` } })), h('span', { class: 'day' }, C.fmtDate(d.k, { weekday: 'short' }))))));
   }
 

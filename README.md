@@ -36,7 +36,8 @@ Pagkatapos mabuksan nang isang beses, gagana na kahit walang internet.
 - **Holidays:** regular holidays ng Pilipinas, puwede kang magdagdag ng sarili.
 - **Reminders:** calendar file (`.ics`) para sa time in at time out.
 - **Backup:** download, share, at restore.
-- Dark mode, 12 o 24 na oras, at punch sound.
+- Light, Dark o Automatic na theme (Settings > Appearance, o ang button sa taas na nav), 12 o 24 na oras, at punch sound.
+- Loading screen at "Get started" na welcome bago ang fill-up.
 
 ## Mahalaga
 
@@ -62,4 +63,4 @@ bundy/
 
 Kapag nag-edit ka ng files, i-upload lang ulit. Makukuha ng app ang bago sa susunod na bukas na may internet. Kapag may nadagdag kang bagong file, isama ito sa listahan sa `sw.js` para gumana offline.
 
-Fonts: Archivo at Doto, parehong SIL Open Font License (nasa `assets/fonts`).
+Fonts: Geist, Geist Mono, Instrument Serif at Doto, lahat SIL Open Font License (nasa `assets/fonts`).

@@ -38,6 +38,17 @@
     return h('p', null, ios ? 'In Safari, tap the Share button, then "Add to Home Screen".' : 'Open the browser menu and choose "Install app" or "Add to Home screen". The address must start with https, or be localhost.');
   }
 
+
+  /* light, dark or automatic, each drawn as it will look */
+  function themes() {
+    const pick = (v, el) => { B.app.setTheme(v, el); setTimeout(summary, 0); };
+    return h('fieldset', { class: 'themes' }, h('legend', { class: 'sr' }, 'Theme'),
+      [['light', 'Light'], ['dark', 'Dark'], ['auto', 'Automatic']].map(([v, name]) => h('label', { class: 'swatch', 'data-mode': v },
+        h('input', { type: 'radio', name: 'theme', value: v, checked: B.app.state.ui.theme === v, onchange: (e) => pick(v, e.target.parentNode.querySelector('.sw-art')) }),
+        h('span', { class: 'sw-art' }, h('i')), h('span', { class: 'sw-name' }, name))));
+  }
+  const summary = () => { const el = document.querySelector('.settings-list [data-id="look"] span'); const s = B.app.state; if (el) el.textContent = `${{ auto: 'Automatic', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`; };
+
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const daysLabel = (d) => (d.join() === '1,2,3,4,5' ? 'Mon to Fri' : d.length ? [1, 2, 3, 4, 5, 6, 0].filter((x) => d.includes(x)).map((x) => DAYS[x]).join(', ') : 'No duty days');
   const wide = () => window.matchMedia('(min-width: 900px)').matches;
@@ -46,13 +57,17 @@
     title: 'Settings',
     render() {
       const s = B.app.state, now = B.app.now();
-      if (!current && wide()) current = 'details';
+      if (!current && wide()) current = 'look';
       if (!until) until = s.goal.target && s.goal.target > now.key ? s.goal.target : C.summarize(s, now).finish || C.addMonths(now.key.slice(0, 7), 4) + '-01';
       const photoCount = Object.values(s.days).reduce((a, d) => a + d.photos.length, 0);
       const when = (k) => C.fmtTime(s.sched[k], s.ui.h24);
       const customCount = Object.keys(s.holidays.custom).length;
 
       const panels = [
+        { id: 'look', title: 'Appearance', summary: `${{ auto: 'Automatic', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`, body: () => [
+          h('p', { class: 'muted' }, 'Pick how Bundy looks. Automatic follows your device.'), themes(),
+          U.toggle('24-hour time', s.ui.h24, (v) => { save((st) => { st.ui.h24 = v; }); summary(); }),
+          U.toggle('Punch sound', s.ui.sound, (v) => { save((st) => { st.ui.sound = v; }); if (v) U.thunk(); })] },
         { id: 'details', title: 'Your details', summary: [s.profile.name || 'Not set', s.profile.company].filter(Boolean).join(', '), body: () => [
           text('Full name', 'name', { autocomplete: 'name' }), text('Course and year', 'course'), text('School', 'school'), text('Company', 'company'), text('Department', 'department'), text('Supervisor', 'supervisor'), text("Supervisor's position", 'supervisorTitle')] },
         { id: 'hours', title: 'Hour requirement', summary: `${s.goal.hours} hours, starting ${C.fmtDate(s.goal.start, { month: 'short', day: 'numeric' })}`, body: () => [
@@ -79,10 +94,6 @@
           h('div', { class: 'two' }, U.field('Remind me', U.select([[0, 'At the exact time'], [5, '5 minutes before'], [10, '10 minutes before'], [30, '30 minutes before']], lead, { onchange: (e) => { lead = Number(e.target.value); } })), U.field('Repeat until', U.input('date', until, { onchange: (e) => { if (C.isKey(e.target.value)) until = e.target.value; } }))),
           U.button('Download calendar file', { icon: 'download', onclick: () => { const st = B.app.state, today = B.app.now().key; if (!st.sched.days.length) return U.toast('Pick at least one duty day first.'); if (until < today) return U.toast('Pick a repeat date in the future.'); U.download('bundy-reminders.ics', C.toICS(st, today, until, lead), 'text/calendar;charset=utf-8'); U.toast('Open the downloaded file to add the reminders.'); } }),
           h('p', { class: 'muted' }, 'Holidays still ring. Delete those in your calendar if you like.')] },
-        { id: 'look', title: 'Look and sound', summary: `${{ auto: 'Same as device', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`, body: () => [
-          U.field('Theme', U.select([['auto', 'Same as device'], ['light', 'Light'], ['dark', 'Dark']], s.ui.theme, { onchange: (e) => { save((st) => { st.ui.theme = e.target.value; }); B.app.theme(); } })),
-          U.toggle('24-hour time', s.ui.h24, (v) => save((st) => { st.ui.h24 = v; })),
-          U.toggle('Punch sound', s.ui.sound, (v) => { save((st) => { st.ui.sound = v; }); if (v) U.thunk(); })] },
         { id: 'backup', title: 'Backup and data', summary: s.meta.lastBackup ? `Last backup ${new Date(s.meta.lastBackup).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}` : 'No backup yet', body: () => {
           const persisted = h('p', { class: 'muted' });
           if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then((v) => { persisted.textContent = v ? 'This browser has agreed to keep your data.' : 'The browser may clear data if space runs very low. Back up regularly.'; }).catch(() => {});
@@ -94,8 +105,8 @@
         { id: 'install', title: 'Install the app', summary: B.app.installed() ? 'Installed on this device' : 'Open it from your home screen', body: () => [install()] }
       ];
       const open = panels.find((p) => p.id === current);
-      const choose = (id) => { current = id; B.app.render(); window.scrollTo(0, 0); };
-      const list = h('nav', { class: 'settings-list', 'aria-label': 'Settings sections' }, panels.map((p) => h('button', { type: 'button', 'aria-current': p.id === current ? 'true' : null, onclick: () => choose(p.id) }, h('strong', null, p.title), h('span', null, p.summary))));
+      const choose = (id) => { current = id; B.app.render('swap'); window.scrollTo(0, 0); };
+      const list = h('nav', { class: 'settings-list', 'aria-label': 'Settings sections' }, panels.map((p) => h('button', { type: 'button', 'data-id': p.id, 'aria-current': p.id === current ? 'true' : null, onclick: () => choose(p.id) }, h('strong', null, p.title), h('span', null, p.summary))));
       const detail = h('div', { class: 'settings-detail' }, open ? [
         h('button', { type: 'button', class: 'back', onclick: () => choose(null) }, U.icon('left'), h('span', null, 'Settings')),
         h('section', { class: 'group' }, h('h2', null, open.title), h('div', { class: 'stack' }, open.body()))] : null);

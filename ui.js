@@ -56,9 +56,26 @@
   const input = (type, value, extra = {}) => h('input', Object.assign({ type, value: value == null ? '' : value }, extra));
   const select = (options, value, extra = {}) => h('select', Object.assign({ value: String(value) }, extra), options.map(([v, label]) => h('option', { value: String(v) }, label)));
   const toggle = (label, checked, onchange, hint) => { const box = h('input', { type: 'checkbox', checked, onchange: (e) => onchange(e.target.checked) }); return h('label', { class: 'switch' }, box, h('i', { 'aria-hidden': 'true' }), h('span', null, label, hint ? h('small', null, hint) : null)); };
-  function segmented(label, options, value, onchange) {
-    const name = `seg${++uid}`;
-    return h('fieldset', { class: 'segmented' }, h('legend', { class: 'sr' }, label), options.map(([v, text]) => h('label', null, h('input', { type: 'radio', name, checked: v === value, onchange: () => onchange(v) }), h('span', null, text))));
+  /* radio options in a pill; a glass lens glides to the one that is chosen */
+  function segmented(label, options, value, onchange, extra) {
+    const name = `seg${++uid}`, thumb = h('i', { class: 'seg-thumb', 'aria-hidden': 'true' });
+    const fs = h('fieldset', { class: `segmented${extra ? ` ${extra}` : ''}` }, h('legend', { class: 'sr' }, label), thumb, options.map(([v, text]) => h('label', null, h('input', { type: 'radio', name, value: String(v), checked: v === value, onchange: () => { onchange(v); place(); } }), h('span', null, text))));
+    function place() {
+      const on = fs.querySelector('input:checked'); if (!on || !fs.offsetWidth) return;
+      const l = on.parentNode; fs.style.setProperty('--sx', `${l.offsetLeft}px`); fs.style.setProperty('--sw', `${l.offsetWidth}px`);
+      if (!fs.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => fs.classList.add('ready')));
+    }
+    // laid out only once it is on the page
+    if (window.ResizeObserver) new ResizeObserver(place).observe(fs);
+    return fs;
+  }
+  /* numbers that run up to their value */
+  function countUp(el, to, fmt, ms = 1100) {
+    if (!(to > 0)) return;
+    const t0 = performance.now(), ease = (x) => 1 - Math.pow(1 - x, 4);
+    el.textContent = fmt(0);
+    const step = (t) => { if (!el.isConnected) return; const k = Math.min(1, (t - t0) / ms); el.textContent = fmt(Math.round(to * ease(k))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
   }
   function dayPicker(selected, onchange) {
     const set = new Set(selected);
@@ -73,13 +90,15 @@
     const dialogs = document.querySelectorAll('dialog[open]'), parent = dialogs.length ? dialogs[dialogs.length - 1] : document.body;
     if (host.parentNode !== parent) parent.append(host);
     host.replaceChildren(h('div', { class: 'toast' }, h('span', null, message), action ? h('button', { type: 'button', onclick: () => { host.replaceChildren(); action.run(); } }, action.label) : null));
-    toastTimer = setTimeout(() => host.replaceChildren(), action ? 8000 : 3500);
+    toastTimer = setTimeout(() => { const t = host.firstChild; if (!t) return; t.classList.add('leave'); setTimeout(() => { if (host.firstChild === t) host.replaceChildren(); }, 280); }, action ? 8000 : 3500);
   }
 
   /* ---------- dialogs ---------- */
   function sheet({ title, body, actions, onclose, wide, guard }) {
     const dlg = h('dialog', { class: `sheet${wide ? ' wide' : ''}`, 'aria-label': title });
-    const force = () => { if (dlg.open) dlg.close(); };
+    let leaving = false;
+    // it slides away before it closes
+    const force = () => { if (!dlg.open || leaving) return; leaving = true; if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return dlg.close(); dlg.classList.add('closing'); setTimeout(() => { if (dlg.open) dlg.close(); }, 240); };
     // guard may ask before unsaved work is thrown away
     const close = async () => { if (guard && !(await guard())) return; force(); };
     dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
@@ -125,5 +144,5 @@
 
   B.views = {};
 
-  B.ui = { h, icon, button, field, input, select, toggle, segmented, dayPicker, toast, sheet, confirm, download, thunk };
+  B.ui = { h, icon, button, field, input, select, toggle, segmented, countUp, dayPicker, toast, sheet, confirm, download, thunk };
 })();
