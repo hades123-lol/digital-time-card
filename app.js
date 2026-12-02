@@ -53,7 +53,7 @@
   function theme() {
     const mode = state.ui.theme === 'auto' ? (dark.matches ? 'dark' : 'light') : state.ui.theme;
     document.documentElement.dataset.theme = mode;
-    document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#151617' : '#e4e3dd';
+    document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#0a0f22' : '#e6edfb';
   }
 
   function go(name) { if (location.hash === `#${name}`) { route = name; render(); } else location.hash = name; }

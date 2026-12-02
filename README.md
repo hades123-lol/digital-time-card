@@ -15,8 +15,8 @@ Gagana rin kahit i-double click lang ang `index.html`, pero walang install at of
 
 - **Computer (Chrome o Edge):** buksan gamit ang Live Server, tapos pindutin ang install icon sa address bar, o **Settings > Install** sa loob ng app.
 - **Cellphone:** kailangan muna naka-upload online na may `https`. Ang `localhost` ng computer mo ay hindi maaabot ng phone bilang app.
-  1. Pumunta sa [app.netlify.com/drop](https://app.netlify.com/drop) (o gumamit ng GitHub Pages o Vercel).
-  2. I-drag ang **buong `bundy` folder** (kasama ang `css`, `js` at `assets`).
+  1. Gamitin ang **`bundy-upload` folder** (nasa labas ng zip, o patakbuhin ang `python3 tools/build.py` kung binago mo ang code). Anim na file lang ito at **walang subfolder**, kaya walang mawawala sa upload.
+  2. Pumunta sa [app.netlify.com/drop](https://app.netlify.com/drop) (o GitHub Pages, Vercel, Cloudflare Pages) at i-drag ang buong folder. Sa GitHub, i-upload ang lahat ng file sa mismong root ng repo.
   3. Buksan ang link sa phone.
      - Android (Chrome): menu, tapos **Install app** o **Add to Home screen**.
      - iPhone (Safari): Share button, tapos **Add to Home Screen**.
