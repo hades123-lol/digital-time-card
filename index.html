@@ -453,52 +453,84 @@ ul.plain li span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; 
 .sw-name { font-weight: 500; font-size: .92rem; text-align: center; color: var(--mid); transition: color .25s; }
 .swatch input:checked ~ .sw-name { color: var(--ink); }
 
-/* ---------- first run: a welcome, then three short steps ---------- */
+/* ---------- first run: a sheet of short steps, ending with a pledge ---------- */
+:root { --ob-bg: #fff; --hot-fg: #fff; --opt: rgb(28 30 34 / .05); }
+:root[data-theme='dark'] { --ob-bg: #15171a; --hot-fg: #08182c; --opt: rgb(255 255 255 / .06); }
 body[data-view='setup'] .nav-wrap, body[data-view='setup'] .m-bar, body[data-view='setup'] .dock { display: none; }
 body[data-view='setup'] #view { max-width: none; padding: 0; }
 .setup { min-height: 100vh; min-height: 100dvh; }
-.onb-top { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 1180px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 28px 0; }
-.onb-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.onb-brand b { font: 400 1.7rem/1 var(--serif); letter-spacing: -.01em; }
-.welcome { position: relative; display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-.welcome::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(44% 36% at 50% 40%, rgb(var(--hot) / .16), transparent 70%); }
-.welcome > * { position: relative; }
-.welcome-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 36px 24px 24px; text-align: center; }
-.logo.big { width: 84px; height: 84px; margin-bottom: 10px; box-shadow: 0 18px 30px -12px rgb(20 22 30 / .6); }
-.welcome-main h1 { font-size: clamp(6.2rem, 19vw, 12.5rem); line-height: .82; letter-spacing: -.035em; outline: none; }
-.welcome-lead { font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--mid); max-width: 24ch; margin-top: 10px; }
-.welcome-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; }
-.btn.big { min-height: 56px; padding: 0 34px; font-size: 1.05rem; }
-.welcome-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(880px, calc(100% - 48px)); margin: 0 auto; border-top: 1px solid var(--line); }
-.welcome-points li { padding: 20px 22px; color: var(--mid); font-size: .95rem; text-align: center; }
-.welcome-points li + li { border-left: 1px solid var(--line); }
-.welcome-note { padding: 6px 24px calc(28px + env(safe-area-inset-bottom)); text-align: center; color: var(--mid); font-size: .84rem; }
-
-.onb { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-.onb-card { display: flex; flex-direction: column; gap: 30px; width: min(700px, calc(100% - 32px)); margin: 22px auto 48px; padding: 38px 40px 32px; border-radius: 38px; background: var(--panel); border: 1px solid var(--glass-line); box-shadow: var(--panel-in), var(--panel-drop); }
-.onb-steps { display: flex; gap: 10px; }
-.onb-steps li { flex: 1; min-width: 0; }
-.onb-steps i { display: block; height: 4px; border-radius: 99px; background: var(--chip); overflow: hidden; }
-.onb-steps u { display: block; height: 100%; border-radius: inherit; background: rgb(var(--hot)); box-shadow: 0 0 10px rgb(var(--hot) / .6); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
-.onb-steps .current u, .onb-steps .done u { transform: scaleX(1); }
-.onb-steps span { display: block; margin-top: 9px; font-size: .8rem; color: var(--mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .3s; }
-.onb-steps .current span { color: var(--ink); font-weight: 500; }
-.onb-title h2 { font-size: clamp(2.2rem, 5vw, 3rem); outline: none; }
-.onb-lead { margin-top: 10px; color: var(--mid); max-width: 46ch; }
-.onb-fields { display: flex; flex-direction: column; gap: 28px; }
-.onb-group + .onb-group { padding-top: 28px; border-top: 1px solid var(--line); }
-.onb-group h3 { margin-bottom: 14px; font-size: .88rem; font-weight: 500; color: var(--mid); }
+.onb { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; min-height: 100dvh; padding: 28px 16px; }
+.ob-sheet { position: relative; display: flex; flex-direction: column; width: min(640px, 100%); min-height: calc(100dvh - 56px); border-radius: 40px; background: var(--ob-bg); box-shadow: 0 1px 0 rgb(255 255 255 / .6) inset, 0 30px 60px -36px rgb(20 22 30 / .35); overflow: hidden; }
+:root[data-theme='dark'] .ob-sheet { box-shadow: 0 0 0 1px var(--line); }
+.ob-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 32px 0; }
+.prog { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.prog-bar { display: block; width: 56px; height: 4px; border-radius: 99px; background: var(--chip); overflow: hidden; flex: none; }
+.prog-bar u { display: block; height: 100%; border-radius: inherit; background: rgb(var(--hot)); transform-origin: left center; transition: transform .7s var(--ease); }
+.prog-label { font: 500 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); white-space: nowrap; }
+.ob-body { flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 34px 32px 28px; }
+.onb-logo { width: 52px; height: 52px; flex: none; box-shadow: 0 14px 24px -12px rgb(20 22 30 / .55); }
+.onb-hero, .onb-title { font: 700 clamp(1.7rem, 4.6vw, 2.2rem)/1.1 var(--sans); letter-spacing: -.035em; outline: none; text-wrap: balance; }
+.onb-hero { font-size: clamp(2rem, 6vw, 2.7rem); }
+.onb-lead { margin-top: -10px; color: var(--mid); max-width: 46ch; text-wrap: pretty; }
+.hl { padding: .02em .28em .06em; border-radius: .3em; background: rgb(var(--hot) / .16); color: var(--hot-ink); }
+.ob-body .field > label, .daypick legend, .onb-sub { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+.onb-sub { margin: 6px 0 -10px; }
+.ob-body input:not([type='checkbox']):not([type='radio']), .ob-body select { min-height: 54px; padding: 10px 16px; border: 2px solid transparent; border-radius: 16px; background: var(--opt); box-shadow: none; font-size: 1rem; }
+.ob-body input:not([type='checkbox']):not([type='radio']):focus-visible { border-color: var(--ink); background: var(--ob-bg); box-shadow: none; }
+.ob-body .daypick span { border: 2px solid transparent; background: var(--opt); border-radius: 16px; padding: 14px 0; }
+.ob-body .daypick input:checked + span { background: rgb(var(--hot) / .12); border-color: rgb(var(--hot)); color: var(--hot-ink); }
+.onb-restore { margin: -6px 0 0 -14px; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 18px; border: 2px solid transparent; border-radius: 18px; background: var(--opt); cursor: pointer; transition: background-color .25s, border-color .25s, transform .4s var(--spring); }
+.opt:hover { transform: translateY(-1px); }
+.opt:active { transform: scale(.985); }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt-box { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line-2); background: var(--ob-bg); color: transparent; transition: background-color .25s, border-color .25s, color .25s; }
+.opt-box .icon { width: 15px; height: 15px; stroke-width: 3; }
+.opt-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.opt-text b { font-weight: 600; font-size: 1rem; letter-spacing: -.01em; }
+.opt-text small { color: var(--mid); font-size: .84rem; }
+.opt-ico { flex: none; display: grid; color: var(--mid); }
+.opt-ico .icon { width: 22px; height: 22px; }
+.opt:has(input:checked) { background: rgb(var(--hot) / .1); border-color: rgb(var(--hot)); }
+.opt:has(input:checked) .opt-box { background: var(--hot-ink); border-color: var(--hot-ink); color: var(--hot-fg); }
+.opt:has(input:checked) .opt-ico { color: var(--hot-ink); }
+.opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.opt-extra:empty { display: none; }
+.timebox { display: flex; flex-direction: column; gap: 18px; padding: 20px; border-radius: 22px; background: var(--opt); }
+.timebox input:not([type='checkbox']):not([type='radio']) { background: var(--ob-bg); }
+.readout { display: flex; align-items: baseline; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.readout b { font: 700 2rem/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.readout span { color: var(--mid); font-size: .9rem; }
+.pledge { margin: 0; padding: 26px 26px 22px; border-radius: 22px; background: var(--opt); display: flex; flex-direction: column; gap: 14px; font-size: 1.06rem; line-height: 1.55; }
+.pledge p { margin: 0; }
+.pledge strong { font-weight: 700; padding: 0 .18em; margin: 0 -.18em; border-radius: .25em; background: rgb(var(--hot) / .16); }
+.pledge-to { font: 400 1.7rem/1.1 var(--serif); font-style: italic; }
+.pledge-sign { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 6px; padding-top: 14px; border-top: 1px dashed var(--line-2); }
+.sig { font: italic 400 1.7rem/1.1 var(--serif); min-width: 0; overflow-wrap: anywhere; }
+.pledge-sign time { color: var(--mid); font: 500 .72rem/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.onb-skip { align-self: center; padding: 10px 14px; border: 0; background: none; color: var(--mid); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.onb-skip:hover { color: var(--ink); }
+.ob-foot { position: sticky; bottom: 0; display: flex; gap: 12px; padding: 16px 32px calc(24px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--ob-bg) 72%, transparent); }
+.onb-btn, .hold { position: relative; flex: 1; min-height: 58px; padding: 0 22px; border: 0; border-radius: 18px; font: 600 1.05rem/1 var(--sans); letter-spacing: -.01em; cursor: pointer; overflow: hidden; transition: transform .4s var(--spring), background-color .25s, filter .25s; }
+.onb-btn:active, .hold:active { transform: scale(.97); }
+.onb-btn.soft { flex: 0 0 auto; min-width: 112px; background: var(--opt); color: var(--ink); }
+.onb-btn.soft:hover { background: var(--chip); }
+.onb-btn.go { background: var(--hot-ink); color: var(--hot-fg); box-shadow: 0 12px 22px -12px rgb(var(--hot) / .9); }
+.onb-btn.go:hover { filter: brightness(1.06); }
+.onb-btn:focus-visible, .hold:focus-visible, .onb-skip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hold { background: var(--inv-bg); color: var(--inv-ink); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.hold-fill { position: absolute; inset: 0; background: var(--hot-ink); transform: scaleX(var(--p, 0)); transform-origin: left center; }
+.hold:not(.holding):not(.done) .hold-fill { transition: transform .3s var(--ease); }
+.hold-text { position: relative; }
+.hold.holding { transform: scale(.98); }
+.hold.done { color: var(--hot-fg); }
+.hold.done .hold-text { animation: pop .5s var(--spring); }
+.confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.conf { position: absolute; border-radius: 2px; will-change: transform, opacity; }
+@keyframes pop { from { transform: scale(.8); opacity: 0; } }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; align-items: start; }
 .form-grid > .full { grid-column: 1 / -1; }
-.onb-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 24px; border-top: 1px solid var(--line); }
-.onb-actions .btn.primary { min-width: 168px; }
-.choice { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--field); cursor: pointer; transition: border-color .25s, box-shadow .3s, transform .45s var(--spring); }
-.choice:hover { transform: translateY(-2px); }
-.choice:has(input:checked) { border-color: rgb(var(--hot)); box-shadow: 0 0 0 3px rgb(var(--hot) / .22); }
-.choice input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: rgb(var(--hot)); }
-.choice span { display: flex; flex-direction: column; }
-.choice strong { font-weight: 500; }
-.choice small { color: var(--mid); }
 
 /* ---------- dialogs and messages ---------- */
 dialog.sheet { width: min(540px, calc(100% - 28px)); max-width: none; max-height: min(88vh, 860px); max-height: min(88dvh, 860px); padding: 0; border: 1px solid var(--glass-line); border-radius: 32px; background: var(--sheet); -webkit-backdrop-filter: blur(30px) saturate(1.9); backdrop-filter: blur(30px) saturate(1.9); color: var(--ink); box-shadow: var(--glass-in), 0 40px 90px -24px rgb(10 12 18 / .6); flex-direction: column; overflow: hidden; }
@@ -617,11 +649,11 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
   dialog.sheet.small.closing { animation: sheet-out .24s both; }
   dialog.sheet.small > header { padding-top: 12px; }
   dialog.sheet.small > header::before { display: none; }
-  .onb-top { padding-inline: 18px; }
-  .onb-card { margin-top: 14px; padding: 28px 22px 24px; border-radius: 32px; }
-  .welcome-points { grid-template-columns: minmax(0, 1fr); }
-  .welcome-points li { padding: 12px 8px; }
-  .welcome-points li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .onb { padding: 8px; }
+  .ob-sheet { min-height: calc(100dvh - 16px); border-radius: 32px; }
+  .ob-top { padding: 22px 22px 0; }
+  .ob-body { padding: 28px 22px 24px; }
+  .ob-foot { padding-inline: 22px; }
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes sheet-down { to { transform: translateY(100%); } }
@@ -653,7 +685,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 }
 @media (max-width: 420px) {
   .form-grid > :not(.keep) { grid-column: 1 / -1; }
-  .onb-actions .btn.primary { min-width: 0; flex: 1; }
+  .onb-btn.soft { min-width: 92px; }
 }
 @media (max-width: 380px) {
   .machine { padding-inline: 12px; }
@@ -668,6 +700,8 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .led.on { animation: none !important; }
+  #splash .logo { display: none; }
+  #splash .word { animation: none !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .nav, .m-bar, .dock, dialog.sheet, .toast, dialog::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -676,17 +710,13 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 }
 
 /* ---------- opening screen ---------- */
-#splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; background: var(--bg); transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s .8s; }
-#splash::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 36% at 50% 46%, rgb(var(--hot) / .16), transparent 70%), radial-gradient(rgb(var(--matrix) / .1) 1px, transparent 1.3px) 0 0 / 26px 26px; -webkit-mask-image: radial-gradient(circle at 50% 46%, #000, transparent 70%); mask-image: radial-gradient(circle at 50% 46%, #000, transparent 70%); }
-#splash.out { opacity: 0; transform: scale(1.04); visibility: hidden; pointer-events: none; }
-.splash-mark { position: relative; display: flex; align-items: center; gap: 16px; animation: splash-in 1s .1s var(--spring) both; }
-.splash-mark .logo { width: 68px; height: 68px; animation: splash-spin 1.4s .1s var(--spring) both; }
-.splash-mark b { font: 400 4rem/1 var(--serif); letter-spacing: -.02em; }
-.splash-bar { position: relative; display: block; width: 132px; height: 3px; border-radius: 99px; background: var(--chip); overflow: hidden; animation: splash-in .8s .3s var(--ease) both; }
-.splash-bar u { position: absolute; inset: 0; border-radius: inherit; background: rgb(var(--hot)); box-shadow: 0 0 12px rgb(var(--hot) / .8); transform-origin: left; animation: splash-load 1.15s .25s cubic-bezier(.5, 0, .2, 1) both; }
-@keyframes splash-in { from { opacity: 0; transform: translateY(14px) scale(.94); } }
-@keyframes splash-spin { from { transform: rotate(-150deg) scale(.4); } }
-@keyframes splash-load { from { transform: scaleX(0); } }
+#splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--ob-bg); transition: opacity .55s var(--ease), visibility 0s .55s; }
+#splash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+#splash .logo, #splash .word { grid-area: 1 / 1; }
+#splash .logo { width: 84px; height: 84px; box-shadow: 0 22px 36px -16px rgb(20 22 30 / .55); animation: splash-logo 1.9s var(--ease) both; }
+#splash .word { font: 800 clamp(2.2rem, 11vw, 3.4rem)/1 var(--sans); letter-spacing: .2em; padding-left: .2em; background: linear-gradient(180deg, rgb(var(--matrix) / .42), rgb(var(--matrix))); -webkit-background-clip: text; background-clip: text; color: transparent; animation: splash-word 1.2s 1s var(--ease) both; }
+@keyframes splash-logo { 0% { opacity: 0; transform: scale(.82); } 28% { opacity: 1; transform: scale(1); } 62% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.9); } }
+@keyframes splash-word { from { opacity: 0; letter-spacing: .34em; filter: blur(6px); } to { opacity: 1; letter-spacing: .2em; filter: blur(0); } }
 
 /* The printed documents: the same markup is used for the preview and for the printer. */
 .paper { width: 760px; margin: 0 auto; padding: 34px 32px; background: #fff; color: #000; font: 400 11px/1.35 'Geist', Arial, sans-serif; box-shadow: 0 2px 14px rgb(0 0 0 / .18); }
@@ -742,7 +772,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 </style>
 </head>
 <body>
-  <div id="splash" aria-hidden="true"><div class="splash-mark"><span class="logo"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" rx="232" fill="#1c1e22"/><g transform="rotate(-5 512 440)"><rect x="262" y="150" width="500" height="560" rx="26" fill="#efe3c2"/><rect x="452" y="178" width="120" height="26" rx="13" fill="#1c1e22"/><rect x="262" y="262" width="500" height="10" fill="#1c6b4c"/><g fill="#1c6b4c" opacity=".5"><rect x="262" y="372" width="500" height="4"/><rect x="262" y="486" width="500" height="4"/><rect x="262" y="600" width="500" height="4"/></g><path d="M433.5 560Q429.3 560 429.3 557Q429.3 553.7 435.3 552.8L441.3 551.9Q447.9 551 450.4 548.8Q452.8 546.5 454.2 540.2L495 363.8Q496.5 357.8 495 355.6Q493.5 353.3 487.5 352.1L481.5 350.9Q477.6 350 477.6 347.6Q477.6 344 483 344H540.4Q560.4 344 573 355.1Q585.6 366.2 585.6 383.9Q585.6 400.7 573.6 415.7Q561.6 430.7 541.5 437.6Q540 437.9 540 438.9Q540 440 541.5 440.6Q557.1 446.3 565.2 458.9Q573.3 471.5 573.3 488.3Q573.3 508.1 562.8 524.5Q552.4 540.8 534.5 550.4Q516.6 560 494.8 560ZM515.8 436.7Q528.9 436.7 539.9 429.8Q550.9 422.9 557.5 411.1Q564 399.2 564 385.1Q564 369.2 556.1 360.4Q548.1 351.5 534 351.5Q518.4 351.5 515.8 363.5L502.8 420.2Q500.8 429.2 503.8 433Q506.8 436.7 515.8 436.7ZM495.6 552.5Q511.5 552.5 524.1 544Q536.8 535.4 544.1 520.4Q551.4 505.4 551.4 486.8Q551.4 466.4 542 455.3Q532.5 444.2 515.4 444.2Q496.8 444.2 493.5 460.1L477 531.8Q472.2 552.5 495.6 552.5Z" fill="#263a9e"/></g><rect x="150" y="676" width="724" height="64" rx="32" fill="#08090b"/><rect x="150" y="676" width="724" height="64" rx="32" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/><circle cx="800" cy="860" r="34" fill="#eb4b19"/></svg></span><b>Bundy</b></div><i class="splash-bar"><u></u></i></div>
+  <div id="splash" aria-hidden="true"><span class="logo"><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><rect width="1024" height="1024" rx="232" fill="#1c1e22"/><g transform="rotate(-5 512 440)"><rect x="262" y="150" width="500" height="560" rx="26" fill="#efe3c2"/><rect x="452" y="178" width="120" height="26" rx="13" fill="#1c1e22"/><rect x="262" y="262" width="500" height="10" fill="#1c6b4c"/><g fill="#1c6b4c" opacity=".5"><rect x="262" y="372" width="500" height="4"/><rect x="262" y="486" width="500" height="4"/><rect x="262" y="600" width="500" height="4"/></g><path d="M433.5 560Q429.3 560 429.3 557Q429.3 553.7 435.3 552.8L441.3 551.9Q447.9 551 450.4 548.8Q452.8 546.5 454.2 540.2L495 363.8Q496.5 357.8 495 355.6Q493.5 353.3 487.5 352.1L481.5 350.9Q477.6 350 477.6 347.6Q477.6 344 483 344H540.4Q560.4 344 573 355.1Q585.6 366.2 585.6 383.9Q585.6 400.7 573.6 415.7Q561.6 430.7 541.5 437.6Q540 437.9 540 438.9Q540 440 541.5 440.6Q557.1 446.3 565.2 458.9Q573.3 471.5 573.3 488.3Q573.3 508.1 562.8 524.5Q552.4 540.8 534.5 550.4Q516.6 560 494.8 560ZM515.8 436.7Q528.9 436.7 539.9 429.8Q550.9 422.9 557.5 411.1Q564 399.2 564 385.1Q564 369.2 556.1 360.4Q548.1 351.5 534 351.5Q518.4 351.5 515.8 363.5L502.8 420.2Q500.8 429.2 503.8 433Q506.8 436.7 515.8 436.7ZM495.6 552.5Q511.5 552.5 524.1 544Q536.8 535.4 544.1 520.4Q551.4 505.4 551.4 486.8Q551.4 466.4 542 455.3Q532.5 444.2 515.4 444.2Q496.8 444.2 493.5 460.1L477 531.8Q472.2 552.5 495.6 552.5Z" fill="#263a9e"/></g><rect x="150" y="676" width="724" height="64" rx="32" fill="#08090b"/><rect x="150" y="676" width="724" height="64" rx="32" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/><circle cx="800" cy="860" r="34" fill="#eb4b19"/></svg></span><b class="word">BUNDY</b></div>
   <div class="shell">
     <header class="nav-wrap"></header>
     <div class="m-bar"></div>
@@ -1965,11 +1995,63 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
 })();
 
 /* js/views/onboarding.js */
-/* First run: three short steps. */
+/* First run: a short sheet of steps, ending with a pledge. */
 (function () {
   'use strict';
   const B = window.Bundy, C = B.core, U = B.ui, h = U.h;
-  let step = -1, draft = null, past = 'none', priorHours = '';
+  let step = 0, draft = null, past = 'none', priorHours = '', lastFrac = 0, otherHours = false;
+  const PRESETS = [200, 300, 486, 600];
+  const NM = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* "Mon to Fri", or "Mon, Wed, Sat" */
+  function dayText(days) {
+    const order = [1, 2, 3, 4, 5, 6, 0], s = order.filter((d) => days.includes(d));
+    if (!s.length) return 'on my duty days';
+    const at = s.map((d) => order.indexOf(d)), run = at.every((v, i) => !i || v === at[i - 1] + 1);
+    return s.length > 2 && run ? `${NM[s[0]]} to ${NM[s[s.length - 1]]}` : s.map((d) => NM[d]).join(', ');
+  }
+
+  /* a grey option row: box on the left, optional icon on the right */
+  function option(o) {
+    const input = h('input', { type: o.type || 'radio', name: o.name, checked: !!o.checked, onchange: (e) => o.onchange(e.target.checked, e) });
+    return h('label', { class: 'opt' }, input, h('i', { class: 'opt-box', 'aria-hidden': 'true' }, U.icon('check')),
+      h('span', { class: 'opt-text' }, h('b', null, o.title), o.note ? h('small', null, o.note) : null), o.icon ? h('span', { class: 'opt-ico' }, U.icon(o.icon)) : null);
+  }
+
+  /* press and hold: pointer, or Enter / Space held down. A plain click from assistive tech also counts. */
+  function holdButton(label, onDone) {
+    const HOLD = 1100;
+    let t0 = 0, raf = 0, done = false;
+    const text = h('span', { class: 'hold-text' }, label);
+    const btn = h('button', { type: 'button', class: 'hold' }, h('i', { class: 'hold-fill', 'aria-hidden': 'true' }), text);
+    const set = (p) => btn.style.setProperty('--p', p);
+    const stop = () => { if (done) return; cancelAnimationFrame(raf); raf = 0; btn.classList.remove('holding'); set(0); };
+    const finish = () => { if (done) return; done = true; cancelAnimationFrame(raf); btn.classList.remove('holding'); btn.classList.add('done'); set(1); text.textContent = 'Pledged. Let’s go'; onDone(btn); };
+    const frame = (now) => { const p = Math.min(1, (now - t0) / HOLD); set(p); if (p >= 1) finish(); else raf = requestAnimationFrame(frame); };
+    const start = () => { if (done || raf) return; t0 = performance.now(); btn.classList.add('holding'); raf = requestAnimationFrame(frame); };
+    btn.addEventListener('pointerdown', (e) => { if (e.button > 0) return; try { btn.setPointerCapture(e.pointerId); } catch (err) { /* not needed everywhere */ } start(); });
+    btn.addEventListener('pointerup', stop); btn.addEventListener('pointercancel', stop); btn.addEventListener('blur', stop);
+    btn.addEventListener('contextmenu', (e) => e.preventDefault());
+    btn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) start(); } });
+    btn.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); stop(); } });
+    btn.addEventListener('click', (e) => { if (e.detail === 0) finish(); });
+    return btn;
+  }
+
+  function confetti(from, layer) {
+    if (reduced() || !from.animate) return;
+    const a = layer.getBoundingClientRect(), b = from.getBoundingClientRect();
+    const ox = b.left - a.left + b.width / 2, oy = b.top - a.top + b.height / 2;
+    const colors = ['rgb(var(--hot))', '#f5a81c', 'var(--ink)', '#3f8cff', '#2eb67d', '#ff7aa8'];
+    for (let i = 0; i < 44; i++) {
+      const p = h('i', { class: 'conf' }); p.style.cssText = `left:${ox}px;top:${oy}px;background:${colors[i % colors.length]};width:${6 + Math.random() * 6}px;height:${8 + Math.random() * 8}px;`;
+      layer.append(p);
+      const ang = -Math.PI / 2 + (Math.random() - .5) * 2.4, v = 160 + Math.random() * 260, dx = Math.cos(ang) * v, dy = Math.sin(ang) * v;
+      const an = p.animate([{ transform: 'translate(-50%,-50%) rotate(0)', opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${Math.random() * 540 - 270}deg)`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy + 260}px)) rotate(${Math.random() * 720 - 360}deg)`, opacity: 0 }], { duration: 1100 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+      an.onfinish = () => p.remove();
+    }
+  }
 
   B.views.setup = {
     title: 'Set up',
@@ -1977,79 +2059,109 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
       const app = B.app, today = app.now().key;
       if (!draft) draft = C.normalizeState(app.state);
       const root = h('div', { class: 'setup' });
-      const go = (n) => { step = n; paint(true); const f = root.querySelector('[tabindex="-1"]'); if (f) f.focus({ preventScroll: true }); window.scrollTo(0, 0); };
-      const profile = (label, key, extra = {}) => U.field(label, U.input('text', draft.profile[key], Object.assign({ maxlength: 120, oninput: (e) => { draft.profile[key] = e.target.value; } }, extra)));
-      const time = (label, key) => { const f = U.field(label, U.input('time', C.toInput(draft.sched[key]), { oninput: (e) => { const v = C.parseTime(e.target.value); if (v != null) draft.sched[key] = v; } })); f.classList.add('keep'); return f; };
-
-      const keep = (el) => { el.classList.add('keep'); return el; };
-      const full = (el) => { el.classList.add('full'); return el; };
-      const group = (title, ...nodes) => h('section', { class: 'onb-group' }, title ? h('h3', null, title) : null, h('div', { class: 'form-grid' }, nodes));
-      const NAMES = ['About you', 'Your training', 'Past hours'];
-      const themeBtn = () => { const b = h('button', { type: 'button', class: 'theme-btn', onclick: (e) => app.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', e.currentTarget) }, h('span', { class: 'tglyph' }), h('span', { class: 't' }, document.documentElement.dataset.theme === 'dark' ? 'Light' : 'Dark')); b.setAttribute('aria-label', `Switch to ${document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'} mode`); return b; };
+      const profile = (label, key, extra = {}, hint) => U.field(label, U.input('text', draft.profile[key], Object.assign({ maxlength: 120, oninput: (e) => { draft.profile[key] = e.target.value; } }, extra)), hint);
       const enter = (nodes, cls = 'swap') => nodes.forEach((el, i) => { if (!el) return; el.style.setProperty('--i', i); el.classList.add(cls); });
+      const themeBtn = () => { const dark = document.documentElement.dataset.theme === 'dark'; const b = h('button', { type: 'button', class: 'theme-btn', onclick: (e) => app.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', e.currentTarget) }, h('span', { class: 'tglyph' }), h('span', { class: 't' }, dark ? 'Light' : 'Dark')); b.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`); return b; };
+      const started = () => draft.goal.start < today;
 
-      /* the first thing anyone sees: what Bundy is, and one clear button */
-      function welcome(animate) {
-        const go0 = () => go(0);
-        const parts = [
-          h('span', { class: 'logo big', 'aria-hidden': 'true' }, U.mark()),
-          h('h1', { tabindex: -1 }, 'Bundy'),
-          h('p', { class: 'welcome-lead' }, 'Your OJT time card, kept on your own device.'),
-          h('div', { class: 'welcome-actions' }, h('button', { type: 'button', class: 'btn primary big', onclick: go0 }, h('span', null, 'Get started')), B.backup.picker('Restore a backup', { kind: 'ghost' }))];
-        const points = h('ul', { class: 'welcome-points' }, ['Punch in and out with one tap.', 'Watch your required hours fill up.', 'Print your time record when you finish.'].map((t) => h('li', null, t)));
-        root.replaceChildren(h('div', { class: 'welcome' }, h('div', { class: 'onb-top' }, h('span', null), themeBtn()), h('div', { class: 'welcome-main' }, parts), points, h('p', { class: 'welcome-note' }, 'Everything stays on this phone or computer. No account, no sign-in.')));
-        if (animate !== false) enter([...parts, points], 'rise');
+      const keys = () => ['name', 'where', 'hours', 'schedule'].concat(started() ? ['past'] : [], ['promise']);
+      const go = (n) => { step = n; paint(true); const f = root.querySelector('h1[tabindex], h2[tabindex]'); if (f) f.focus({ preventScroll: true }); window.scrollTo(0, 0); };
+
+      function finish() {
+        if (!started()) past = 'none';
+        const done = draft; for (const k in done.profile) done.profile[k] = done.profile[k].trim();
+        done.setup = true; done.goal.priorMin = past === 'total' ? Math.round(Number(priorHours) * 60) : 0;
+        const fill = past === 'days';
+        draft = null; step = 0; priorHours = ''; past = 'none'; lastFrac = 0; otherHours = false;
+        app.replace(done); app.go('today'); B.store.keep();
+        if (fill) B.editor.bulk();
       }
 
       function paint(animate) {
-        if (step < 0) return welcome(animate);
-        let title, lead, fields, check = () => '';
+        const order = keys(); if (step > order.length - 1) step = order.length - 1;
+        const key = order[step], total = order.length;
+        let title, lead, body = [], check = () => '';
         const error = h('p', { class: 'error', role: 'alert' });
-        if (step === 0) {
-          title = 'About you'; lead = 'This is how your name appears on printed time records.';
-          fields = [group('You', full(profile('Full name', 'name', { autocomplete: 'name', placeholder: 'As it should appear on your time record' })), profile('Course and year', 'course', { placeholder: 'e.g. BSIT 4' }), profile('School', 'school')),
-            group('Where you train', full(profile('Company', 'company')), profile('Department', 'department'), profile('Supervisor', 'supervisor'))];
+
+        if (key === 'name') {
+          title = null;
+          body = [
+            h('span', { class: 'logo onb-logo', 'aria-hidden': 'true' }, U.mark()),
+            h('h1', { class: 'onb-hero', tabindex: -1 }, 'Forget the paper card. Keep every ', h('mark', { class: 'hl' }, 'hour'), ' counted.'),
+            h('p', { class: 'onb-lead' }, 'Bundy is your OJT time card. Punch in and out, watch your hours fill up, and print your record when you finish. It all stays on this device.'),
+            profile('Your full name', 'name', { autocomplete: 'name', placeholder: 'e.g. Juan Dela Cruz' }, 'This is how it appears on your printed time record.'),
+            h('div', { class: 'onb-restore' }, B.backup.picker('Restore a backup', { kind: 'ghost' }))];
           check = () => (draft.profile.name.trim() ? '' : 'Enter your name to continue.');
-        } else if (step === 1) {
-          title = 'Your training'; lead = 'Bundy uses this to count your hours and estimate your finish date.';
-          const hours = U.input('number', draft.goal.hours, { min: 1, max: 5000, inputmode: 'numeric', oninput: (e) => { draft.goal.hours = Number(e.target.value); chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.textContent) === draft.goal.hours))); } });
-          const chips = h('div', { class: 'chips', role: 'group', 'aria-label': 'Common requirements' }, [200, 300, 486, 600].map((n) => h('button', { type: 'button', 'aria-pressed': String(draft.goal.hours === n), onclick: () => { hours.value = n; hours.dispatchEvent(new Event('input')); } }, String(n))));
-          fields = [group('Requirement', keep(U.field('Required hours', hours)), keep(U.field('Start date', U.input('date', draft.goal.start, { oninput: (e) => { if (C.isKey(e.target.value)) draft.goal.start = e.target.value; } }))), full(chips)),
-            group('Schedule', full(U.dayPicker(draft.sched.days, (v) => { draft.sched.days = v; })), time('Duty starts', 'in'), time('Duty ends', 'out'), time('Break starts', 'breakStart'), time('Break ends', 'breakEnd'),
-              full(U.field('Punches per day', U.select([[4, '4: in, break out, break in, out'], [2, '2: in and out, break deducted automatically']], draft.sched.mode, { onchange: (e) => { draft.sched.mode = Number(e.target.value); } }))))];
-          check = () => (!(Number.isInteger(draft.goal.hours) && draft.goal.hours >= 1 && draft.goal.hours <= 5000) ? 'Required hours must be a whole number from 1 to 5000.' : !draft.sched.days.length ? 'Pick at least one duty day.' : C.standardMinutes(draft.sched) <= 0 ? 'Check your duty and break times.' : '');
-        } else {
-          title = 'Hours you already rendered'; lead = 'Lost your paper card, or starting midway? Bring your past hours in.';
-          const started = draft.goal.start < today;
-          if (!started) past = 'none';
-          const extra = h('div', null);
+        } else if (key === 'where') {
+          title = 'Where do you train?'; lead = 'These show on your time record and reports. Only your name is required, so skip what you do not know yet.';
+          body = [h('div', { class: 'form-grid' }, h('div', { class: 'full' }, profile('Company', 'company')), profile('Department', 'department'), profile('Supervisor', 'supervisor'), h('div', { class: 'full' }, profile('Course and year', 'course', { placeholder: 'e.g. BSIT 4' })), h('div', { class: 'full' }, profile('School', 'school')))];
+        } else if (key === 'hours') {
+          title = 'How many hours do you need?'; lead = 'Your school sets this number. Bundy counts your progress toward it.';
+          if (!PRESETS.includes(draft.goal.hours)) otherHours = true;
+          const rows = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Required hours' });
+          const custom = h('div', { class: 'opt-extra' });
+          const paintCustom = () => custom.replaceChildren(otherHours ? U.field('Required hours', U.input('number', draft.goal.hours, { min: 1, max: 5000, inputmode: 'numeric', oninput: (e) => { draft.goal.hours = Number(e.target.value); } })) : '');
+          PRESETS.forEach((n) => rows.append(option({ name: 'hrs', title: `${n} hours`, checked: !otherHours && draft.goal.hours === n, icon: 'today', onchange: () => { otherHours = false; draft.goal.hours = n; paintCustom(); } })));
+          rows.append(option({ name: 'hrs', title: 'Another number', note: 'Type your own total', checked: otherHours, icon: 'edit', onchange: () => { otherHours = true; paintCustom(); const i = custom.querySelector('input'); if (i) i.focus(); } }));
+          paintCustom();
+          body = [rows, custom, U.field('Start date', U.input('date', draft.goal.start, { oninput: (e) => { if (C.isKey(e.target.value)) draft.goal.start = e.target.value; } }), 'The first day you reported. Pick a date that has not come yet if you have not started.')];
+          check = () => (!(Number.isInteger(draft.goal.hours) && draft.goal.hours >= 1 && draft.goal.hours <= 5000) ? 'Required hours must be a whole number from 1 to 5000.' : '');
+        } else if (key === 'schedule') {
+          title = 'When do you report?'; lead = 'Your usual week. Bundy uses it to count a regular day and estimate your finish date.';
+          const read = h('output', { class: 'readout' });
+          const paintRead = () => { const m = C.standardMinutes(draft.sched); read.replaceChildren(h('b', null, m > 0 ? C.fmtDur(m) : 'No hours'), h('span', null, 'regular day')); };
+          const time = (label, k) => U.field(label, U.input('time', C.toInput(draft.sched[k]), { oninput: (e) => { const v = C.parseTime(e.target.value); if (v != null) draft.sched[k] = v; paintRead(); } }));
+          paintRead();
+          const punches = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Punches per day' },
+            option({ name: 'mode', title: '4 punches a day', note: 'In, break out, break in, out', checked: draft.sched.mode === 4, onchange: () => { draft.sched.mode = 4; } }),
+            option({ name: 'mode', title: '2 punches a day', note: 'In and out. The break is deducted for you', checked: draft.sched.mode === 2, onchange: () => { draft.sched.mode = 2; } }));
+          body = [U.dayPicker(draft.sched.days, (v) => { draft.sched.days = v; }),
+            h('div', { class: 'timebox' }, h('div', { class: 'form-grid' }, time('Duty starts', 'in'), time('Duty ends', 'out'), time('Break starts', 'breakStart'), time('Break ends', 'breakEnd')), read),
+            h('h3', { class: 'onb-sub' }, 'How do you punch?'), punches];
+          check = () => (!draft.sched.days.length ? 'Pick at least one duty day.' : C.standardMinutes(draft.sched) <= 0 ? 'Check your duty and break times.' : '');
+        } else if (key === 'past') {
+          title = 'Any hours already rendered?'; lead = 'Lost your paper card, or starting midway? Bring your past hours in, or skip this.';
+          const extra = h('div', { class: 'opt-extra' });
           const paintExtra = () => extra.replaceChildren(past === 'total' ? U.field('Total hours so far', U.input('number', priorHours, { min: 0, max: 5000, step: 'any', inputmode: 'decimal', oninput: (e) => { priorHours = e.target.value; } }), 'Use the number your supervisor can confirm.') : past === 'days' ? h('p', { class: 'muted' }, 'Next, you will pick the dates and your usual times. You can correct single days afterwards.') : '');
-          const choice = (value, label, note) => h('label', { class: 'choice' }, h('input', { type: 'radio', name: 'past', checked: past === value, onchange: () => { past = value; paintExtra(); } }), h('span', null, h('strong', null, label), h('small', null, note)));
-          fields = started
-            ? [h('div', { class: 'stack' }, choice('days', 'Add my past days', 'Best if you need a complete daily time record.'), choice('total', 'Enter one total', 'Quickest. No per-day details.'), choice('none', 'Skip for now', 'You can add them any time.')), extra]
-            : [h('p', { class: 'onb-lead' }, 'Your training has not started yet, so there is nothing to bring in. You are ready.')];
+          const pick = (value) => () => { past = value; paintExtra(); };
           paintExtra();
+          body = [h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Past hours' },
+            option({ name: 'past', title: 'Add my past days', note: 'Best if you need a complete daily record', checked: past === 'days', icon: 'journal', onchange: pick('days') }),
+            option({ name: 'past', title: 'Enter one total', note: 'Quickest. No per-day details', checked: past === 'total', icon: 'edit', onchange: pick('total') }),
+            option({ name: 'past', title: 'Skip for now', note: 'You can add them any time', checked: past === 'none', icon: 'right', onchange: pick('none') })), extra];
           check = () => (past === 'total' && !(Number(priorHours) > 0 && Number(priorHours) <= 5000) ? 'Enter your total hours, from 0.5 to 5000.' : '');
+        } else {
+          title = 'Make it a promise'; lead = 'A small pledge to yourself. Press and hold the button to sign it.';
+          const p = draft.profile, who = p.name.trim() || 'me';
+          const date = C.fmtDate(today, { month: 'long', day: 'numeric', year: 'numeric' });
+          body = [h('blockquote', { class: 'pledge' },
+            h('p', { class: 'pledge-to' }, 'Dear future me,'),
+            h('p', null, 'I am going to finish my ', h('strong', null, `${draft.goal.hours} hours`), p.company.trim() ? [' at ', h('strong', null, p.company.trim().replace(/\.+$/, ''))] : '', '. I will report ', h('strong', null, dayText(draft.sched.days)), ' and punch in and out every duty day.'),
+            h('p', null, 'No lost cards. No guessing at the end. ', h('strong', null, 'Every hour, on the record.')),
+            h('footer', { class: 'pledge-sign' }, h('span', { class: 'sig' }, who), h('time', null, date))),
+            h('button', { type: 'button', class: 'onb-skip', onclick: finish }, 'Skip the pledge')];
         }
-        const next = () => {
-          const problem = check(); if (problem) { error.textContent = problem; return; }
-          if (step < 2) return go(step + 1);
-          const done = draft; for (const k in done.profile) done.profile[k] = done.profile[k].trim();
-          done.setup = true; done.goal.priorMin = past === 'total' ? Math.round(Number(priorHours) * 60) : 0;
-          const fill = past === 'days';
-          draft = null; step = -1; priorHours = ''; past = 'none';
-          app.replace(done); app.go('today'); B.store.keep();
-          if (fill) B.editor.bulk();
-        };
-        const last = step === 2;
-        const bar = h('ol', { class: 'onb-steps' }, NAMES.map((t, i) => h('li', { class: i === step ? 'current' : i < step ? 'done' : '', 'aria-current': i === step ? 'step' : null }, h('i', null, h('u', null)), h('span', null, t))));
-        const head = [h('div', { class: 'onb-top' }, h('a', { class: 'onb-brand', href: '#', onclick: (e) => { e.preventDefault(); go(-1); } }, h('span', { class: 'logo' }, U.mark()), h('b', null, 'Bundy')), themeBtn())];
-        const card = h('form', { class: 'onb-card', novalidate: true, onsubmit: (e) => { e.preventDefault(); next(); } },
-          bar, h('div', { class: 'onb-title' }, h('h2', { tabindex: -1 }, title), lead ? h('p', { class: 'onb-lead' }, lead) : null),
-          h('div', { class: 'onb-fields' }, fields), error,
-          h('div', { class: 'onb-actions' }, h('button', { type: 'button', class: 'btn', onclick: () => go(step - 1) }, U.icon('left'), h('span', null, 'Back')), h('button', { type: 'submit', class: 'btn primary' }, h('span', null, last ? 'Start using Bundy' : 'Continue'), last ? null : U.icon('right'))));
-        root.replaceChildren(h('div', { class: 'onb' }, ...head, card));
-        if (animate) enter([bar, card.querySelector('.onb-title'), ...card.querySelectorAll('.onb-fields > *'), card.querySelector('.onb-actions')]);
+
+        const next = () => { const problem = check(); if (problem) { error.textContent = problem; return; } go(step + 1); };
+        const frac = (step + 1) / total;
+        const fill = h('u'); fill.style.transform = `scaleX(${animate ? Math.min(lastFrac, frac) : frac})`;
+        if (animate) requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.transform = `scaleX(${frac})`; }));
+        lastFrac = frac;
+        const head = h('header', { class: 'ob-top' }, h('div', { class: 'prog' }, h('i', { class: 'prog-bar', role: 'progressbar', 'aria-valuemin': 1, 'aria-valuemax': total, 'aria-valuenow': step + 1, 'aria-label': 'Setup progress' }, fill), h('span', { class: 'prog-label' }, `Step ${step + 1} of ${total}`)), themeBtn());
+
+        const last = key === 'promise';
+        const back = step > 0 ? h('button', { type: 'button', class: 'onb-btn soft', onclick: () => go(step - 1) }, 'Back') : null;
+        const layer = h('div', { class: 'confetti', 'aria-hidden': 'true' });
+        const primary = last
+          ? holdButton('Press and hold', (btn) => { confetti(btn, layer); setTimeout(finish, reduced() ? 400 : 1300); })
+          : h('button', { type: 'submit', class: 'onb-btn go' }, 'Continue');
+        const titleBlock = title ? [h('h2', { class: 'onb-title', tabindex: -1 }, title), h('p', { class: 'onb-lead' }, lead)] : [];
+        const main = h('div', { class: 'ob-body' }, ...titleBlock, ...body, error);
+        const form = h('form', { class: 'ob-sheet', novalidate: true, onsubmit: (e) => { e.preventDefault(); if (!last) next(); } },
+          head, main, h('footer', { class: 'ob-foot' }, back, primary), layer);
+        root.replaceChildren(h('div', { class: 'onb' }, form));
+        if (animate) enter([...main.children]);
+        else enter([...main.children], 'rise');
       }
       paint();
       return root;
@@ -2281,7 +2393,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
     if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { /* offline support is unavailable here */ });
     // the opening screen stays until the fonts are in and the mark has had its moment
     const fonts = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, wait(2500)]) : Promise.resolve();
-    Promise.all([fonts, wait(reduced() ? 300 : 1500)]).then(() => {
+    Promise.all([fonts, wait(reduced() ? 500 : 2300)]).then(() => {
       booted = true; pending = 'route'; onRoute();
       const splash = document.getElementById('splash');
       if (splash) { splash.classList.add('out'); setTimeout(() => splash.remove(), 1000); }
