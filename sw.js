@@ -1,13 +1,7 @@
 /* Offline support. Fresh files are used when the network answers quickly, the saved copy otherwise.
    Your records are not stored here; updating the app never touches them. */
 const CACHE = 'bundy-v2';
-const FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'css/styles.css', 'css/paper.css',
-  'js/core.js', 'js/store.js', 'js/ui.js', 'js/views/editor.js', 'js/views/today.js', 'js/views/card.js',
-  'js/views/journal.js', 'js/views/reports.js', 'js/views/settings.js', 'js/views/onboarding.js', 'js/backup.js', 'js/app.js',
-  'assets/fonts/geist.woff2', 'assets/fonts/geist-mono.woff2', 'assets/fonts/instrument-serif.woff2', 'assets/fonts/instrument-serif-italic.woff2', 'assets/fonts/doto.woff2',
-  'assets/icons/icon.svg', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png', 'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png'
-];
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'maskable-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
