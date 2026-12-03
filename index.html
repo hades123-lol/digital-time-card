@@ -85,9 +85,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); scroll-padding-top: 96px; }
 body { margin: 0; color: var(--ink); font: 400 15px/1.5 var(--sans); min-height: 100vh; min-height: 100dvh; -webkit-font-smoothing: antialiased; }
-/* a faint dot grid and one warm glow, fixed behind everything */
+/* one warm glow, fixed behind everything */
 body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60% 42% at 88% -6%, rgb(var(--hot) / var(--halo)), transparent 70%), radial-gradient(rgb(var(--matrix) / .1) 1px, transparent 1.3px) 0 0 / 26px 26px;
+  background: radial-gradient(60% 42% at 88% -6%, rgb(var(--hot) / var(--halo)), transparent 70%);
   -webkit-mask-image: linear-gradient(#000 40%, rgb(0 0 0 / .35)); mask-image: linear-gradient(#000 40%, rgb(0 0 0 / .35)); }
 h1, h2, h3, p, dl, dd, ul, ol, figure, fieldset { margin: 0; padding: 0; }
 fieldset { border: 0; min-width: 0; }
@@ -409,25 +409,43 @@ select option { color: #1c1e22; background: #fff; }
 .preview-frame { overflow: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); padding: 16px; border-radius: 28px; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--line), inset 0 2px 10px rgb(20 22 30 / .1); }
 
 /* ---------- settings ---------- */
-.settings { max-width: 1020px; }
-.settings-layout { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
-.settings-list { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: 30px; background: var(--panel); border: 1px solid var(--glass-line); box-shadow: var(--panel-in), var(--panel-drop); }
-.settings-list button { position: relative; display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 13px 38px 13px 18px; border: 0; border-radius: 22px; background: none; text-align: left; transition: background-color .3s, transform .4s var(--spring); }
-.settings-list strong { font-weight: 500; }
-.settings-list span { color: var(--mid); font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.settings-list button::after { content: ''; position: absolute; right: 18px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1.5px solid var(--mid); border-right: 1.5px solid var(--mid); transform: rotate(45deg); transition: transform .4s var(--spring); }
-.settings-list button:hover { background: var(--chip); }
+.settings { max-width: 1040px; }
+.settings-layout { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.settings-list { display: flex; flex-direction: column; gap: 26px; }
+.sl-group { display: flex; flex-direction: column; gap: 10px; }
+.sl-group > h3 { padding: 0 6px; font: 500 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+.sl-rows { display: flex; flex-direction: column; border-radius: 24px; background: var(--ob-bg); box-shadow: 0 0 0 1px var(--line); overflow: hidden; }
+.settings-list button { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 13px 40px 13px 14px; border: 0; border-radius: 0; background: none; text-align: left; transition: background-color .25s; }
+.settings-list button + button { box-shadow: 0 -1px 0 var(--line); }
+.sl-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--opt); color: var(--ink); transition: background-color .25s, color .25s; }
+.sl-ico .icon { width: 21px; height: 21px; }
+.sl-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.settings-list strong { font-weight: 600; letter-spacing: -.01em; }
+.settings-list span.sl-sum { color: var(--mid); font-size: .84rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings-list button::after { content: ''; position: absolute; right: 20px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 1.5px solid var(--mid); border-right: 1.5px solid var(--mid); transform: rotate(45deg); transition: transform .4s var(--spring); }
+.settings-list button:hover { background: var(--opt); }
 .settings-list button:hover::after { transform: translateX(3px) rotate(45deg); }
-.settings-list button:active { transform: scale(.98); }
-.settings-list button[aria-current='true'] { background: var(--lens); box-shadow: var(--lens-in); }
-.settings-list button:focus-visible { outline-offset: -2px; }
-.settings-detail { min-width: 0; max-width: 540px; }
-.settings-detail .back { display: none; align-items: center; gap: 4px; margin: -6px 0 16px -6px; padding: 8px 12px 8px 4px; border: 0; background: none; font-weight: 500; }
-.group h2 { font-size: 2.4rem; margin-bottom: 22px; }
-.group .btn { align-self: flex-start; }
+.settings-list button:active { background: var(--chip); }
+.settings-list button[aria-current='true'] { background: rgb(var(--hot) / .1); }
+.settings-list button[aria-current='true'] .sl-ico { background: var(--hot-ink); color: var(--hot-fg); }
+.settings-list button:focus-visible { outline-offset: -3px; }
+.settings-detail { min-width: 0; }
+.settings-detail:not(:empty) { padding: 32px; border-radius: 32px; background: var(--ob-bg); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgb(20 22 30 / .3); }
+.settings-detail .back { display: none; align-items: center; gap: 4px; margin: 0 0 18px -6px; padding: 8px 12px 8px 4px; border: 0; background: none; font-weight: 500; }
+.group h2 { font: 700 1.7rem/1.1 var(--sans); letter-spacing: -.035em; margin-bottom: 24px; }
+.group .stack { gap: 20px; }
+.group .stack h3 { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: -8px; }
+.group .btn { align-self: flex-start; min-height: 50px; border-radius: 16px; }
 .group .row .btn, .group .add-row .btn { align-self: auto; }
-details summary { cursor: pointer; font-weight: 500; padding: 4px 0; }
-ul.plain li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .87rem; }
+.settings-detail .switch { flex-direction: row-reverse; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px; background: var(--opt); }
+.settings-detail .switch > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.settings-detail .switch input { right: 16px; left: auto; top: 50%; margin-top: -14px; }
+.settings-detail .switch small { font-weight: 400; }
+.settings-detail hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+.settings-detail details { padding: 14px 16px; border-radius: 18px; background: var(--opt); }
+details summary { cursor: pointer; font-weight: 500; padding: 2px 0; }
+ul.plain li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .87rem; }
+ul.plain li:last-child { border-bottom: 0; }
 ul.plain li span:first-child { flex: none; width: 8.6em; font-weight: 500; font-variant-numeric: tabular-nums; }
 ul.plain li span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .add-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -473,12 +491,14 @@ body[data-view='setup'] #view { max-width: none; padding: 0; }
 .onb-hero { font-size: clamp(2rem, 6vw, 2.7rem); }
 .onb-lead { margin-top: -10px; color: var(--mid); max-width: 46ch; text-wrap: pretty; }
 .hl { padding: .02em .28em .06em; border-radius: .3em; background: rgb(var(--hot) / .16); color: var(--hot-ink); }
-.ob-body .field > label, .daypick legend, .onb-sub { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
-.onb-sub { margin: 6px 0 -10px; }
-.ob-body input:not([type='checkbox']):not([type='radio']), .ob-body select { min-height: 54px; padding: 10px 16px; border: 2px solid transparent; border-radius: 16px; background: var(--opt); box-shadow: none; font-size: 1rem; }
-.ob-body input:not([type='checkbox']):not([type='radio']):focus-visible { border-color: var(--ink); background: var(--ob-bg); box-shadow: none; }
-.ob-body .daypick span { border: 2px solid transparent; background: var(--opt); border-radius: 16px; padding: 14px 0; }
-.ob-body .daypick input:checked + span { background: rgb(var(--hot) / .12); border-color: rgb(var(--hot)); color: var(--hot-ink); }
+:is(.ob-body, .settings-detail) .field > label, .daypick legend, .onb-sub { font: 500 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mid); }
+.onb-sub { margin: 0 0 -10px; }
+.past { display: flex; flex-direction: column; gap: 22px; }
+.past:empty { display: none; }
+:is(.ob-body, .settings-detail) input:not([type='checkbox']):not([type='radio']), :is(.ob-body, .settings-detail) select { min-height: 54px; padding: 10px 16px; border: 2px solid transparent; border-radius: 16px; background: var(--opt); box-shadow: none; font-size: 1rem; }
+:is(.ob-body, .settings-detail) input:not([type='checkbox']):not([type='radio']):focus-visible, :is(.ob-body, .settings-detail) select:focus-visible { border-color: var(--ink); background: var(--ob-bg); box-shadow: none; }
+:is(.ob-body, .settings-detail) .daypick span { border: 2px solid transparent; background: var(--opt); border-radius: 16px; padding: 14px 0; }
+:is(.ob-body, .settings-detail) .daypick input:checked + span { background: rgb(var(--hot) / .12); border-color: rgb(var(--hot)); color: var(--hot-ink); }
 .onb-restore { margin: -6px 0 0 -14px; }
 .opts { display: flex; flex-direction: column; gap: 10px; }
 .opt { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 18px; border: 2px solid transparent; border-radius: 18px; background: var(--opt); cursor: pointer; transition: background-color .25s, border-color .25s, transform .4s var(--spring); }
@@ -497,6 +517,11 @@ body[data-view='setup'] #view { max-width: none; padding: 0; }
 .opt:has(input:checked) .opt-ico { color: var(--hot-ink); }
 .opt:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 .opt-extra:empty { display: none; }
+.opts.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt.tile { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 18px; min-height: 108px; padding: 16px 18px; }
+.tile-num { font: 700 2.3rem/1 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.tile-unit { margin-top: -14px; color: var(--mid); font-size: .86rem; }
+.opt.tile:has(input:checked) .tile-unit { color: var(--hot-ink); }
 .timebox { display: flex; flex-direction: column; gap: 18px; padding: 20px; border-radius: 22px; background: var(--opt); }
 .timebox input:not([type='checkbox']):not([type='radio']) { background: var(--ob-bg); }
 .readout { display: flex; align-items: baseline; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -611,7 +636,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
   .settings.has-detail .settings-list { display: none; }
   .settings:not(.has-detail) .settings-detail { display: none; }
   .settings-detail .back { display: inline-flex; }
-  .settings-detail { max-width: none; }
+  .settings-detail:not(:empty) { padding: 24px 20px; border-radius: 28px; }
 }
 @media (max-width: 760px) {
   .nav-wrap { display: none; }
@@ -1202,6 +1227,13 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
     journal: 'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 11.5h4',
     reports: 'M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z',
     settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',
+    user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0',
+    target: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',
+    calendar: 'M5 6h14v14H5zM5 10.5h14M9 3.5v4M15 3.5v4',
+    flag: 'M6 21V4M6 5h11l-2.2 4 2.2 4H6',
+    bell: 'M6 16.5V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21a2 2 0 0 0 4 0',
+    contrast: 'M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 3.5v17',
+    database: 'M12 8.500c4 0 7-1.100 7-2.500S16 3.500 12 3.500 5 4.600 5 6s3 2.500 7 2.500zM5 6v12c0 1.400 3 2.500 7 2.500s7-1.100 7-2.500V6M5 12c0 1.400 3 2.500 7 2.500s7-1.100 7-2.500',
     left: 'M14.5 5.5 8 12l6.5 6.5', right: 'M9.5 5.5 16 12l-6.5 6.5',
     plus: 'M12 5v14M5 12h14', close: 'M6 6l12 12M18 6 6 18', check: 'M5 12.5 10 17l9-10',
     edit: 'M4 20h4l11-11-4-4L4 16zM13.500 6.500l4 4', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5',
@@ -1926,7 +1958,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
         h('input', { type: 'radio', name: 'theme', value: v, checked: B.app.state.ui.theme === v, onchange: (e) => pick(v, e.target.parentNode.querySelector('.sw-art')) }),
         h('span', { class: 'sw-art' }, h('i')), h('span', { class: 'sw-name' }, name))));
   }
-  const summary = () => { const el = document.querySelector('.settings-list [data-id="look"] span'); const s = B.app.state; if (el) el.textContent = `${{ auto: 'Automatic', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`; };
+  const summary = () => { const el = document.querySelector('.settings-list [data-id="look"] .sl-sum'); const s = B.app.state; if (el) el.textContent = `${{ auto: 'Automatic', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`; };
 
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   const daysLabel = (d) => (d.join() === '1,2,3,4,5' ? 'Mon to Fri' : d.length ? [1, 2, 3, 4, 5, 6, 0].filter((x) => d.includes(x)).map((x) => DAYS[x]).join(', ') : 'No duty days');
@@ -1936,44 +1968,43 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
     title: 'Settings',
     render() {
       const s = B.app.state, now = B.app.now();
-      if (!current && wide()) current = 'look';
+      if (!current && wide()) current = 'details';
       if (!until) until = s.goal.target && s.goal.target > now.key ? s.goal.target : C.summarize(s, now).finish || C.addMonths(now.key.slice(0, 7), 4) + '-01';
       const photoCount = Object.values(s.days).reduce((a, d) => a + d.photos.length, 0);
       const when = (k) => C.fmtTime(s.sched[k], s.ui.h24);
       const customCount = Object.keys(s.holidays.custom).length;
 
       const panels = [
-        { id: 'look', title: 'Appearance', summary: `${{ auto: 'Automatic', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`, body: () => [
-          h('p', { class: 'muted' }, 'Pick how Bundy looks. Automatic follows your device.'), themes(),
+        { id: 'look', group: 'App', icon: 'contrast', title: 'Appearance', summary: `${{ auto: 'Automatic', light: 'Light', dark: 'Dark' }[s.ui.theme]}, ${s.ui.h24 ? '24-hour' : '12-hour'} time`, body: () => [
+          themes(),
           U.toggle('24-hour time', s.ui.h24, (v) => { save((st) => { st.ui.h24 = v; }); summary(); }),
           U.toggle('Punch sound', s.ui.sound, (v) => { save((st) => { st.ui.sound = v; }); if (v) U.thunk(); })] },
-        { id: 'details', title: 'Your details', summary: [s.profile.name || 'Not set', s.profile.company].filter(Boolean).join(', '), body: () => [
+        { id: 'details', group: 'Training', icon: 'user', title: 'Your details', summary: [s.profile.name || 'Not set', s.profile.company].filter(Boolean).join(', '), body: () => [
           text('Full name', 'name', { autocomplete: 'name' }), text('Course and year', 'course'), text('School', 'school'), text('Company', 'company'), text('Department', 'department'), text('Supervisor', 'supervisor'), text("Supervisor's position", 'supervisorTitle')] },
-        { id: 'hours', title: 'Hour requirement', summary: `${s.goal.hours} hours, starting ${C.fmtDate(s.goal.start, { month: 'short', day: 'numeric' })}`, body: () => [
+        { id: 'hours', group: 'Training', icon: 'target', title: 'Hour requirement', summary: `${s.goal.hours} hours, starting ${C.fmtDate(s.goal.start, { month: 'short', day: 'numeric' })}`, body: () => [
           number('Required hours', s.goal.hours, 1, 5000, (st, n) => { st.goal.hours = Math.round(n); }),
           number('Hours rendered before using Bundy', Number(C.fmtHours(s.goal.priorMin)), 0, 5000, (st, n) => { st.goal.priorMin = Math.round(n * 60); }, 'Only hours that are not entered day by day, or they will be counted twice.'),
           U.field('OJT start date', U.input('date', s.goal.start, { onchange: (e) => { if (C.isKey(e.target.value)) save((st) => { st.goal.start = e.target.value; }); } })),
           U.field('Target finish date (optional)', U.input('date', s.goal.target, { onchange: (e) => save((st) => { st.goal.target = C.isKey(e.target.value) ? e.target.value : ''; }) }), 'Shows how many hours a day you need to make it.')] },
-        { id: 'schedule', title: 'Work schedule', summary: `${daysLabel(s.sched.days)}, ${when('in')} to ${when('out')}`, body: () => {
+        { id: 'schedule', group: 'Training', icon: 'calendar', title: 'Work schedule', summary: `${daysLabel(s.sched.days)}, ${when('in')} to ${when('out')}`, body: () => {
           standardNote = h('p', { class: 'muted' }); refreshStandard();
           return [U.dayPicker(s.sched.days, (v) => save((st) => { st.sched.days = v; })),
             h('div', { class: 'two' }, time('Duty starts', 'in'), time('Duty ends', 'out')),
             h('div', { class: 'two' }, time('Break starts', 'breakStart'), time('Break ends', 'breakEnd')), standardNote,
             U.field('Punches per day', U.select([[4, '4: in, break out, break in, out'], [2, '2: in and out, break deducted automatically']], s.sched.mode, { onchange: (e) => save((st) => { st.sched.mode = Number(e.target.value); }) }))]; } },
-        { id: 'rules', title: 'How hours are counted', summary: `Grace ${s.rules.grace} min, ${s.rules.block === 1 ? 'exact minutes' : s.rules.block === 60 ? 'whole hours' : `${s.rules.block}-minute blocks`}`, body: () => [
-          h('p', { class: 'muted' }, 'Ask your coordinator which rules your school follows.'),
+        { id: 'rules', group: 'Training', icon: 'settings', title: 'How hours are counted', summary: `Grace ${s.rules.grace} min, ${s.rules.block === 1 ? 'exact minutes' : s.rules.block === 60 ? 'whole hours' : `${s.rules.block}-minute blocks`}`, body: () => [
           U.toggle('Count time before duty starts', s.rules.countEarly, (v) => save((st) => { st.rules.countEarly = v; })),
           U.toggle('Count overtime', s.rules.countOT, (v) => save((st) => { st.rules.countOT = v; })),
           number('Grace period for lateness, in minutes', s.rules.grace, 0, 180, (st, n) => { st.rules.grace = Math.round(n); }),
           number('Most hours counted in one day', Number(C.fmtHours(s.rules.capMin)), 0, 24, (st, n) => { st.rules.capMin = Math.round(n * 60); }, 'Enter 0 for no limit.'),
           U.field('Count each day in blocks of', U.select([[1, 'Exact minutes'], [5, '5 minutes'], [15, '15 minutes'], [30, '30 minutes'], [60, 'Whole hours']], s.rules.block, { onchange: (e) => save((st) => { st.rules.block = Number(e.target.value); }) }), 'Leftover minutes below one block are dropped.')] },
-        { id: 'holidays', title: 'Holidays', summary: `${s.holidays.auto ? 'Philippine holidays on' : 'Holidays off'}${customCount ? `, ${customCount} of your own` : ''}`, body: () => [holidays()] },
-        { id: 'reminders', title: 'Reminders', summary: 'Calendar alerts for time in and out', body: () => [
+        { id: 'holidays', group: 'Training', icon: 'flag', title: 'Holidays', summary: `${s.holidays.auto ? 'Philippine holidays on' : 'Holidays off'}${customCount ? `, ${customCount} of your own` : ''}`, body: () => [holidays()] },
+        { id: 'reminders', group: 'App', icon: 'bell', title: 'Reminders', summary: 'Calendar alerts for time in and out', body: () => [
           h('p', null, "Add time in and time out reminders to your phone's calendar. They ring even when Bundy is closed."),
           h('div', { class: 'two' }, U.field('Remind me', U.select([[0, 'At the exact time'], [5, '5 minutes before'], [10, '10 minutes before'], [30, '30 minutes before']], lead, { onchange: (e) => { lead = Number(e.target.value); } })), U.field('Repeat until', U.input('date', until, { onchange: (e) => { if (C.isKey(e.target.value)) until = e.target.value; } }))),
           U.button('Download calendar file', { icon: 'download', onclick: () => { const st = B.app.state, today = B.app.now().key; if (!st.sched.days.length) return U.toast('Pick at least one duty day first.'); if (until < today) return U.toast('Pick a repeat date in the future.'); U.download('bundy-reminders.ics', C.toICS(st, today, until, lead), 'text/calendar;charset=utf-8'); U.toast('Open the downloaded file to add the reminders.'); } }),
           h('p', { class: 'muted' }, 'Holidays still ring. Delete those in your calendar if you like.')] },
-        { id: 'backup', title: 'Backup and data', summary: s.meta.lastBackup ? `Last backup ${new Date(s.meta.lastBackup).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}` : 'No backup yet', body: () => {
+        { id: 'backup', group: 'Data', icon: 'database', title: 'Backup and data', summary: s.meta.lastBackup ? `Last backup ${new Date(s.meta.lastBackup).toLocaleDateString('en-PH', { month: 'short', day: 'numeric' })}` : 'No backup yet', body: () => {
           const persisted = h('p', { class: 'muted' });
           if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then((v) => { persisted.textContent = v ? 'This browser has agreed to keep your data.' : 'The browser may clear data if space runs very low. Back up regularly.'; }).catch(() => {});
           return [h('p', null, `${Object.keys(s.days).length} days and ${photoCount} photos are saved on this device only.`),
@@ -1981,11 +2012,12 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
             h('div', { class: 'row wrap' }, U.button('Download backup', { kind: 'primary', icon: 'download', onclick: async () => { await B.backup.save(); B.app.render(); } }), B.backup.canShare() ? U.button('Share backup', { icon: 'share', onclick: () => B.backup.share() }) : null, B.backup.picker('Restore from file')),
             h('hr', null),
             U.button('Erase everything', { kind: 'ghost danger-text', icon: 'trash', onclick: async () => { if (!(await U.confirm({ title: 'Erase everything?', message: 'All time records, journal entries, photos and settings on this device will be deleted. This cannot be undone. Download a backup first if you may need them.', yes: 'Erase everything', danger: true }))) return; B.app.reset(); } })]; } },
-        { id: 'install', title: 'Install the app', summary: B.app.installed() ? 'Installed on this device' : 'Open it from your home screen', body: () => [install()] }
+        { id: 'install', group: 'App', icon: 'phone', title: 'Install the app', summary: B.app.installed() ? 'Installed on this device' : 'Open it from your home screen', body: () => [install()] }
       ];
       const open = panels.find((p) => p.id === current);
       const choose = (id) => { current = id; B.app.render('swap'); window.scrollTo(0, 0); };
-      const list = h('nav', { class: 'settings-list', 'aria-label': 'Settings sections' }, panels.map((p) => h('button', { type: 'button', 'data-id': p.id, 'aria-current': p.id === current ? 'true' : null, onclick: () => choose(p.id) }, h('strong', null, p.title), h('span', null, p.summary))));
+      const row = (p) => h('button', { type: 'button', 'data-id': p.id, 'aria-current': p.id === current ? 'true' : null, onclick: () => choose(p.id) }, h('span', { class: 'sl-ico' }, U.icon(p.icon)), h('span', { class: 'sl-text' }, h('strong', null, p.title), h('span', { class: 'sl-sum' }, p.summary)));
+      const list = h('nav', { class: 'settings-list', 'aria-label': 'Settings sections' }, ['Training', 'App', 'Data'].map((g) => h('div', { class: 'sl-group' }, h('h3', null, g), h('div', { class: 'sl-rows' }, panels.filter((p) => p.group === g).map(row)))));
       const detail = h('div', { class: 'settings-detail' }, open ? [
         h('button', { type: 'button', class: 'back', onclick: () => choose(null) }, U.icon('left'), h('span', null, 'Settings')),
         h('section', { class: 'group' }, h('h2', null, open.title), h('div', { class: 'stack' }, open.body()))] : null);
@@ -2064,7 +2096,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
       const themeBtn = () => { const dark = document.documentElement.dataset.theme === 'dark'; const b = h('button', { type: 'button', class: 'theme-btn', onclick: (e) => app.setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', e.currentTarget) }, h('span', { class: 'tglyph' }), h('span', { class: 't' }, dark ? 'Light' : 'Dark')); b.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`); return b; };
       const started = () => draft.goal.start < today;
 
-      const keys = () => ['name', 'where', 'hours', 'schedule'].concat(started() ? ['past'] : [], ['promise']);
+      const keys = () => ['name', 'where', 'hours', 'schedule', 'promise'];
       const go = (n) => { step = n; paint(true); const f = root.querySelector('h1[tabindex], h2[tabindex]'); if (f) f.focus({ preventScroll: true }); window.scrollTo(0, 0); };
 
       function finish() {
@@ -2080,58 +2112,60 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
       function paint(animate) {
         const order = keys(); if (step > order.length - 1) step = order.length - 1;
         const key = order[step], total = order.length;
-        let title, lead, body = [], check = () => '';
+        let title, body = [], check = () => '';
         const error = h('p', { class: 'error', role: 'alert' });
 
         if (key === 'name') {
           title = null;
           body = [
-            h('span', { class: 'logo onb-logo', 'aria-hidden': 'true' }, U.mark()),
             h('h1', { class: 'onb-hero', tabindex: -1 }, 'Forget the paper card. Keep every ', h('mark', { class: 'hl' }, 'hour'), ' counted.'),
-            h('p', { class: 'onb-lead' }, 'Bundy is your OJT time card. Punch in and out, watch your hours fill up, and print your record when you finish. It all stays on this device.'),
-            profile('Your full name', 'name', { autocomplete: 'name', placeholder: 'e.g. Juan Dela Cruz' }, 'This is how it appears on your printed time record.'),
+            profile('Your full name', 'name', { autocomplete: 'name', placeholder: 'e.g. Juan Dela Cruz' }),
             h('div', { class: 'onb-restore' }, B.backup.picker('Restore a backup', { kind: 'ghost' }))];
           check = () => (draft.profile.name.trim() ? '' : 'Enter your name to continue.');
         } else if (key === 'where') {
-          title = 'Where do you train?'; lead = 'These show on your time record and reports. Only your name is required, so skip what you do not know yet.';
+          title = 'Where do you train?';
           body = [h('div', { class: 'form-grid' }, h('div', { class: 'full' }, profile('Company', 'company')), profile('Department', 'department'), profile('Supervisor', 'supervisor'), h('div', { class: 'full' }, profile('Course and year', 'course', { placeholder: 'e.g. BSIT 4' })), h('div', { class: 'full' }, profile('School', 'school')))];
         } else if (key === 'hours') {
-          title = 'How many hours do you need?'; lead = 'Your school sets this number. Bundy counts your progress toward it.';
+          title = 'How many hours do you need?';
           if (!PRESETS.includes(draft.goal.hours)) otherHours = true;
-          const rows = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Required hours' });
+          const tiles = h('div', { class: 'opts grid', role: 'radiogroup', 'aria-label': 'Required hours' });
           const custom = h('div', { class: 'opt-extra' });
           const paintCustom = () => custom.replaceChildren(otherHours ? U.field('Required hours', U.input('number', draft.goal.hours, { min: 1, max: 5000, inputmode: 'numeric', oninput: (e) => { draft.goal.hours = Number(e.target.value); } })) : '');
-          PRESETS.forEach((n) => rows.append(option({ name: 'hrs', title: `${n} hours`, checked: !otherHours && draft.goal.hours === n, icon: 'today', onchange: () => { otherHours = false; draft.goal.hours = n; paintCustom(); } })));
-          rows.append(option({ name: 'hrs', title: 'Another number', note: 'Type your own total', checked: otherHours, icon: 'edit', onchange: () => { otherHours = true; paintCustom(); const i = custom.querySelector('input'); if (i) i.focus(); } }));
+          PRESETS.forEach((n) => tiles.append(h('label', { class: 'opt tile' },
+            h('input', { type: 'radio', name: 'hrs', 'aria-label': `${n} hours`, checked: !otherHours && draft.goal.hours === n, onchange: () => { otherHours = false; draft.goal.hours = n; paintCustom(); } }),
+            h('i', { class: 'opt-box', 'aria-hidden': 'true' }, U.icon('check')), h('span', { class: 'tile-num' }, String(n)), h('span', { class: 'tile-unit' }, 'hours'))));
+          const other = option({ name: 'hrs', title: 'Another number', checked: otherHours, icon: 'edit', onchange: () => { otherHours = true; paintCustom(); const i = custom.querySelector('input'); if (i) i.focus(); } });
           paintCustom();
-          body = [rows, custom, U.field('Start date', U.input('date', draft.goal.start, { oninput: (e) => { if (C.isKey(e.target.value)) draft.goal.start = e.target.value; } }), 'The first day you reported. Pick a date that has not come yet if you have not started.')];
-          check = () => (!(Number.isInteger(draft.goal.hours) && draft.goal.hours >= 1 && draft.goal.hours <= 5000) ? 'Required hours must be a whole number from 1 to 5000.' : '');
+          const pastBox = h('div', { class: 'past' });
+          const paintPast = () => {
+            if (!started()) { pastBox.replaceChildren(); return; }
+            const extra = h('div', { class: 'opt-extra' });
+            const paintExtra = () => extra.replaceChildren(past === 'total' ? U.field('Total hours so far', U.input('number', priorHours, { min: 0, max: 5000, step: 'any', inputmode: 'decimal', oninput: (e) => { priorHours = e.target.value; } })) : '');
+            const pick = (value) => () => { past = value; paintExtra(); };
+            paintExtra();
+            pastBox.replaceChildren(h('h3', { class: 'onb-sub' }, 'Hours already rendered'), h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Past hours' },
+              option({ name: 'past', title: 'Add my past days', checked: past === 'days', icon: 'journal', onchange: pick('days') }),
+              option({ name: 'past', title: 'Enter one total', checked: past === 'total', icon: 'edit', onchange: pick('total') }),
+              option({ name: 'past', title: 'None yet', checked: past === 'none', icon: 'right', onchange: pick('none') })), extra);
+          };
+          paintPast();
+          body = [tiles, other, custom, U.field('Start date', U.input('date', draft.goal.start, { oninput: (e) => { if (C.isKey(e.target.value)) { draft.goal.start = e.target.value; paintPast(); } } })), pastBox];
+          check = () => (!(Number.isInteger(draft.goal.hours) && draft.goal.hours >= 1 && draft.goal.hours <= 5000) ? 'Required hours must be a whole number from 1 to 5000.' : started() && past === 'total' && !(Number(priorHours) > 0 && Number(priorHours) <= 5000) ? 'Enter your total hours, from 0.5 to 5000.' : '');
         } else if (key === 'schedule') {
-          title = 'When do you report?'; lead = 'Your usual week. Bundy uses it to count a regular day and estimate your finish date.';
+          title = 'When do you report?';
           const read = h('output', { class: 'readout' });
           const paintRead = () => { const m = C.standardMinutes(draft.sched); read.replaceChildren(h('b', null, m > 0 ? C.fmtDur(m) : 'No hours'), h('span', null, 'regular day')); };
           const time = (label, k) => U.field(label, U.input('time', C.toInput(draft.sched[k]), { oninput: (e) => { const v = C.parseTime(e.target.value); if (v != null) draft.sched[k] = v; paintRead(); } }));
           paintRead();
           const punches = h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Punches per day' },
             option({ name: 'mode', title: '4 punches a day', note: 'In, break out, break in, out', checked: draft.sched.mode === 4, onchange: () => { draft.sched.mode = 4; } }),
-            option({ name: 'mode', title: '2 punches a day', note: 'In and out. The break is deducted for you', checked: draft.sched.mode === 2, onchange: () => { draft.sched.mode = 2; } }));
+            option({ name: 'mode', title: '2 punches a day', note: 'In and out, break deducted', checked: draft.sched.mode === 2, onchange: () => { draft.sched.mode = 2; } }));
           body = [U.dayPicker(draft.sched.days, (v) => { draft.sched.days = v; }),
             h('div', { class: 'timebox' }, h('div', { class: 'form-grid' }, time('Duty starts', 'in'), time('Duty ends', 'out'), time('Break starts', 'breakStart'), time('Break ends', 'breakEnd')), read),
-            h('h3', { class: 'onb-sub' }, 'How do you punch?'), punches];
+            h('h3', { class: 'onb-sub' }, 'Punches per day'), punches];
           check = () => (!draft.sched.days.length ? 'Pick at least one duty day.' : C.standardMinutes(draft.sched) <= 0 ? 'Check your duty and break times.' : '');
-        } else if (key === 'past') {
-          title = 'Any hours already rendered?'; lead = 'Lost your paper card, or starting midway? Bring your past hours in, or skip this.';
-          const extra = h('div', { class: 'opt-extra' });
-          const paintExtra = () => extra.replaceChildren(past === 'total' ? U.field('Total hours so far', U.input('number', priorHours, { min: 0, max: 5000, step: 'any', inputmode: 'decimal', oninput: (e) => { priorHours = e.target.value; } }), 'Use the number your supervisor can confirm.') : past === 'days' ? h('p', { class: 'muted' }, 'Next, you will pick the dates and your usual times. You can correct single days afterwards.') : '');
-          const pick = (value) => () => { past = value; paintExtra(); };
-          paintExtra();
-          body = [h('div', { class: 'opts', role: 'radiogroup', 'aria-label': 'Past hours' },
-            option({ name: 'past', title: 'Add my past days', note: 'Best if you need a complete daily record', checked: past === 'days', icon: 'journal', onchange: pick('days') }),
-            option({ name: 'past', title: 'Enter one total', note: 'Quickest. No per-day details', checked: past === 'total', icon: 'edit', onchange: pick('total') }),
-            option({ name: 'past', title: 'Skip for now', note: 'You can add them any time', checked: past === 'none', icon: 'right', onchange: pick('none') })), extra];
-          check = () => (past === 'total' && !(Number(priorHours) > 0 && Number(priorHours) <= 5000) ? 'Enter your total hours, from 0.5 to 5000.' : '');
         } else {
-          title = 'Make it a promise'; lead = 'A small pledge to yourself. Press and hold the button to sign it.';
+          title = 'Make it a promise';
           const p = draft.profile, who = p.name.trim() || 'me';
           const date = C.fmtDate(today, { month: 'long', day: 'numeric', year: 'numeric' });
           body = [h('blockquote', { class: 'pledge' },
@@ -2155,7 +2189,7 @@ html.theming, html.theming *, html.theming *::before, html.theming *::after { tr
         const primary = last
           ? holdButton('Press and hold', (btn) => { confetti(btn, layer); setTimeout(finish, reduced() ? 400 : 1300); })
           : h('button', { type: 'submit', class: 'onb-btn go' }, 'Continue');
-        const titleBlock = title ? [h('h2', { class: 'onb-title', tabindex: -1 }, title), h('p', { class: 'onb-lead' }, lead)] : [];
+        const titleBlock = title ? [h('h2', { class: 'onb-title', tabindex: -1 }, title)] : [];
         const main = h('div', { class: 'ob-body' }, ...titleBlock, ...body, error);
         const form = h('form', { class: 'ob-sheet', novalidate: true, onsubmit: (e) => { e.preventDefault(); if (!last) next(); } },
           head, main, h('footer', { class: 'ob-foot' }, back, primary), layer);
